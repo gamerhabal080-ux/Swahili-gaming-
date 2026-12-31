@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Swahili Games</string>
+    <string name="brand_first">SWAHILI</string>
+    <string name="brand_second">GAMES</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_admin">Admin</string>
+
+    <!-- Search -->
+    <string name="search_title">Tafuta Game</string>
+    <string name="search_hint">Andika jina la game au console…</string>
+    <string name="search_results_count">%1$d matokeo</string>
+    <string name="search_empty_title">Hakuna game iliyopatikana</string>
+    <string name="search_empty_desc">Jaribu jina lingine la game au badilisha platform filter.</string>
+    <string name="search_clear">Futa utafutaji</string>
+
+    <!-- Game Details -->
+    <string name="requirements_title">Requirements</string>
+    <string name="btn_get">Get</string>
+    <string name="btn_download_now">Download Now</string>
+    <string name="views_label">%1$d views</string>
+    <string name="external_link_disclaimer">App haitahost files. Link inatoka source ya nje (MediaFire / Drive).</string>
+    <string name="invalid_link_error">Link hii si salama au haijawekwa bado.</string>
+    <string name="close_cd">Funga</string>
+
+    <!-- Community -->
+    <string name="community_title">Community</string>
+    <string name="community_subtitle">Jiunge nasi kwenye platforms zifuatazo kupata updates, msaada na content mpya.</string>
+    <string name="community_open">Open →</string>
+    <string name="community_admin_card_title">Admin Portal</string>
+    <string name="community_admin_card_desc">Simamia games, requirements, links za jamii na michango ya ZenoPay kupitia Supabase.</string>
+    <string name="community_admin_open">Ingia →</string>
+
+    <!-- Demo / Live Sync Banner -->
+    <string name="demo_banner_title">Hali ya Onyesho</string>
+    <string name="demo_banner_desc">Weka SUPABASE_URL na SUPABASE_ANON_KEY kwenye Secrets panel kuunganisha live data.</string>
+    <string name="refresh_cd">Onyesha upya</string>
+
+    <!-- Donations (ZenoPay) -->
+    <string name="donate_fab_cd">Saidia Swahili Games (ZenoPay)</string>
+    <string name="donate_title">Saidia Swahili Games</string>
+    <string name="donate_subtitle">Changia kupitia ZenoPay Mobile Money Tanzania (M-Pesa, Mixx by Yas, Airtel Money, HaloPesa).</string>
+    <string name="donate_amount_label">Kiasi (TZS)</string>
+    <string name="donate_name_label">Jina lako</string>
+    <string name="donate_email_label">Barua pepe (Email)</string>
+    <string name="donate_phone_label">Namba ya simu (mfano 0744963858)</string>
+    <string name="donate_submit">Lipa kwa ZenoPay</string>
+    <string name="donate_check_status">Angalia Hali ya Malipo</string>
+    <string name="donate_missing_key">ZENOPAY_API_KEY haijawekwa bado kwenye AI Studio Secrets. Weka key hiyo ili kufanya malipo halisi ya ZenoPay.</string>
+    <string name="donate_success_title">Asante sana!</string>
+    <string name="donate_success_body">Mchango wako umekamilika. Tunashukuru kwa kuendelea kuunga mkono Swahili Games!</string>
+    <string name="donate_pending_title">Thibitisha kwenye simu yako</string>
+    <string name="donate_pending_body">Ombi la malipo limetumwa kwenye namba %1$s. Weka PIN yako kukamilisha mchango.</string>
+
+    <!-- Admin Portal -->
+    <string name="admin_title">Swahili Games Admin</string>
+    <string name="admin_login_subtitle">Ingia kwa akaunti yako ya Supabase Admin ili kuongeza au kuhariri games, links na kuona michango.</string>
+    <string name="admin_email_label">Email ya Admin</string>
+    <string name="admin_password_label">Nenosiri (Password)</string>
+    <string name="admin_sign_in">Ingia Admin</string>
+    <string name="admin_sign_out">Toka</string>
+    <string name="admin_tab_games">Games</string>
+    <string name="admin_tab_community">Community</string>
+    <string name="admin_tab_donations">Donations</string>
+    <string name="admin_add_game">Ongeza Game</string>
+    <string name="admin_edit_game">Hariri Game</string>
+    <string name="admin_delete_game">Futa</string>
+    <string name="admin_save">Hifadhi</string>
+    <string name="admin_cancel">Ghairi</string>
+    <string name="admin_supabase_missing">Supabase haijaunganishwa bado. Weka SUPABASE_URL na SUPABASE_ANON_KEY kwenye AI Studio Secrets kisha endesha supabase/schema.sql kwenye Supabase SQL Editor.</string>
+</resources>

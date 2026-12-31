@@ -1,0 +1,6 @@
+{
+  "name": "Swahili Games",
+  "description": "Pata link za games za Android, PC, PSP, PS2, PS3, Nintendo Switch na Xbox 360 pamoja na requirements, jamii, Supabase backend na michango kupitia ZenoPay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
