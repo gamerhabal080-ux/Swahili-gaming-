@@ -12,12 +12,20 @@ android {
   namespace = "com.example"
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
+  val isAdminApp = (project.findProperty("isAdminApp") as? String)?.toBooleanStrictOrNull() ?: false
+
   defaultConfig {
-    applicationId = "com.aistudio.swahiligames.kqvtxm"
+    applicationId = if (isAdminApp) {
+      "com.aistudio.swahiligames.kqvtxm.admin"
+    } else {
+      "com.aistudio.swahiligames.kqvtxm"
+    }
     minSdk = 24
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"
+    manifestPlaceholders["appLabel"] = if (isAdminApp) "SG Admin" else "Swahili Games"
+    buildConfigField("boolean", "IS_ADMIN_APP", isAdminApp.toString())
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

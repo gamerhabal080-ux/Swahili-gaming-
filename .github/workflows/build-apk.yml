@@ -1,4 +1,4 @@
-name: Build Swahili Games APK
+name: Build Swahili Games APKs (User & Admin)
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  build-apk:
+  build-apks:
     runs-on: ubuntu-latest
 
     steps:
@@ -46,16 +46,11 @@ jobs:
           fi
 
           if [ -n "$SDKMANAGER" ]; then
-            echo "Found sdkmanager at: $SDKMANAGER"
             chmod +x "$SDKMANAGER" || true
             set +o pipefail
             yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
             set -o pipefail
-            echo "Pre-installed platforms:"
-            ls -1 "$SDK_DIR/platforms" || true
             "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" >/dev/null 2>&1 || true
-          else
-            echo "WARNING: sdkmanager not found; relying on preinstalled SDK licenses."
           fi
 
       - name: Set up Gradle
@@ -83,7 +78,6 @@ jobs:
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
-            echo "Generated fresh CI debug.keystore"
           fi
 
       - name: Prepare optional .env from GitHub Secrets
@@ -102,28 +96,53 @@ jobs:
             } > .env
           fi
 
-      - name: Build debug APK
+      - name: Build Swahili Games USER APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:assembleDebug -PisAdminApp=false --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk SwahiliGames-User.apk
 
-      - name: Rename APK for easy download
+      - name: Build Swahili Games ADMIN APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk SwahiliGames-debug.apk
+          ./gradlew :app:assembleDebug -PisAdminApp=true --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk SwahiliGames-Admin.apk
 
-      - name: Upload APK as workflow artifact
+      - name: Upload User APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SwahiliGames-debug-apk
-          path: SwahiliGames-debug.apk
+          name: SwahiliGames-User-apk
+          path: SwahiliGames-User.apk
           retention-days: 30
 
-      - name: Publish latest APK to GitHub Releases
+      - name: Upload Admin APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SwahiliGames-Admin-apk
+          path: SwahiliGames-Admin.apk
+          retention-days: 30
+
+      - name: Publish both APKs to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apk
-          name: "Swahili Games — Latest APK"
-          body: "APK ya hivi karibuni iliyojengwa moja kwa moja na GitHub Actions. Pakua `SwahiliGames-debug.apk` hapa chini."
+          name: "Swahili Games — Latest APKs (User & Admin)"
+          body: |
+            Pakua APK zote mbili moja kwa moja hapa chini (unaweza kuziweka zote mbili kwenye simu moja):
+            - **SwahiliGames-User.apk** — App ya watumiaji (Home, Search, Community, ZenoPay Donations)
+            - **SwahiliGames-Admin.apk** — App ya Admin (`SG Admin` — kusimamia games, community links na michango)
           prerelease: false
           make_latest: "true"
-          files: SwahiliGames-debug.apk
+          files: |
+            SwahiliGames-User.apk
+            SwahiliGames-Admin.apk
+
+      - name: Add direct download links to build summary
+        run: |
+          {
+            echo "## Pakua APK zako hapa (Direct Download)"
+            echo ""
+            echo "- [Pakua **SwahiliGames-User.apk** (User App)](https://github.com/${{ github.repository }}/releases/download/latest-apk/SwahiliGames-User.apk)"
+            echo "- [Pakua **SwahiliGames-Admin.apk** (Admin App)](https://github.com/${{ github.repository }}/releases/download/latest-apk/SwahiliGames-Admin.apk)"
+            echo ""
+            echo "Au fungua ukurasa wote wa Releases: [Latest APKs Release](https://github.com/${{ github.repository }}/releases/tag/latest-apk)"
+          } >> "$GITHUB_STEP_SUMMARY"

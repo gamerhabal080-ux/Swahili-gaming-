@@ -63,6 +63,7 @@ fun CommunityScreen(
     onOpenAdmin: () -> Unit,
     onLinkError: (String) -> Unit,
     modifier: Modifier = Modifier,
+    showAdminCard: Boolean = true,
 ) {
     val context = LocalContext.current
     val invalidLinkMsg = stringResource(R.string.invalid_link_error)
@@ -113,56 +114,58 @@ fun CommunityScreen(
             )
         }
 
-        item {
-            Spacer(modifier = Modifier.height(6.dp))
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .clickable(onClick = onOpenAdmin)
-                    .testTag("community_open_admin_card"),
-                shape = RoundedCornerShape(18.dp),
-                color = CardSurface,
-                border = BorderStroke(1.dp, VioletSecondary.copy(alpha = 0.45f)),
-            ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+        if (showAdminCard) {
+            item {
+                Spacer(modifier = Modifier.height(6.dp))
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .clickable(onClick = onOpenAdmin)
+                        .testTag("community_open_admin_card"),
+                    shape = RoundedCornerShape(18.dp),
+                    color = CardSurface,
+                    border = BorderStroke(1.dp, VioletSecondary.copy(alpha = 0.45f)),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(52.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(Brush.linearGradient(listOf(VioletSecondary, VioletDeep))),
-                        contentAlignment = Alignment.Center,
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.AdminPanelSettings,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(26.dp),
+                        Box(
+                            modifier = Modifier
+                                .size(52.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Brush.linearGradient(listOf(VioletSecondary, VioletDeep))),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.AdminPanelSettings,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(26.dp),
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.community_admin_card_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = TextPrimary,
+                            )
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = stringResource(R.string.community_admin_card_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = TextSecondary,
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.community_admin_open),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = CyanPrimary,
                         )
                     }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.community_admin_card_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = TextPrimary,
-                        )
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = stringResource(R.string.community_admin_card_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = TextSecondary,
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.community_admin_open),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = CyanPrimary,
-                    )
                 }
             }
         }

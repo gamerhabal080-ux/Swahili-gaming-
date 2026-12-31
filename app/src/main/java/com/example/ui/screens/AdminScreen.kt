@@ -102,8 +102,11 @@ fun AdminScreen(
     onSaveCommunityLink: (CommunityLink) -> Unit,
     onRefreshDonations: () -> Unit,
     modifier: Modifier = Modifier,
+    isStandaloneAdminApp: Boolean = false,
 ) {
-    BackHandler(onBack = onBack)
+    if (!isStandaloneAdminApp) {
+        BackHandler(onBack = onBack)
+    }
 
     var selectedTab by remember { mutableIntStateOf(0) }
     var editingGame by remember { mutableStateOf<GameItem?>(null) }
@@ -122,15 +125,19 @@ fun AdminScreen(
                 .padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(
-                onClick = onBack,
-                modifier = Modifier.testTag("admin_back_button"),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "Rudi",
-                    tint = TextPrimary,
-                )
+            if (!isStandaloneAdminApp) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.testTag("admin_back_button"),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = "Rudi",
+                        tint = TextPrimary,
+                    )
+                }
+            } else {
+                Spacer(modifier = Modifier.width(12.dp))
             }
             Spacer(modifier = Modifier.width(4.dp))
             Column(modifier = Modifier.weight(1f)) {

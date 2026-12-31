@@ -70,6 +70,7 @@ fun SwahiliGamesTopBar(
     onRefreshClick: () -> Unit,
     onAdminClick: () -> Unit,
     modifier: Modifier = Modifier,
+    showAdminButton: Boolean = true,
 ) {
     Row(
         modifier = modifier
@@ -135,16 +136,18 @@ fun SwahiliGamesTopBar(
                 )
             }
         }
-        IconButton(
-            onClick = onAdminClick,
-            modifier = Modifier.testTag("top_admin_button"),
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.AdminPanelSettings,
-                contentDescription = stringResource(R.string.nav_admin),
-                tint = if (isAdminSignedIn) CyanPrimary else TextSecondary,
-                modifier = Modifier.size(22.dp),
-            )
+        if (showAdminButton) {
+            IconButton(
+                onClick = onAdminClick,
+                modifier = Modifier.testTag("top_admin_button"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.AdminPanelSettings,
+                    contentDescription = stringResource(R.string.nav_admin),
+                    tint = if (isAdminSignedIn) CyanPrimary else TextSecondary,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
         }
     }
 }

@@ -38,7 +38,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -92,9 +91,63 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SwahiliGamesTheme {
-                SwahiliGamesApp()
+                if (BuildConfig.IS_ADMIN_APP) {
+                    SwahiliGamesAdminOnlyApp()
+                } else {
+                    SwahiliGamesApp()
+                }
             }
         }
+    }
+}
+
+@Composable
+fun SwahiliGamesAdminOnlyApp(
+    viewModel: SwahiliGamesViewModel = viewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(state.snackbarMessage) {
+        val msg = state.snackbarMessage ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(msg)
+        viewModel.clearMessage()
+    }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ObsidianBg,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState) { data ->
+                Snackbar(
+                    snackbarData = data,
+                    containerColor = CardSurface,
+                    contentColor = TextPrimary,
+                    actionColor = CyanPrimary,
+                )
+            }
+        },
+    ) { innerPadding ->
+        AdminScreen(
+            session = state.adminSession,
+            authLoading = state.adminAuthLoading,
+            authError = state.adminError,
+            actionLoading = state.adminActionLoading,
+            games = state.games,
+            communityLinks = state.communityLinks,
+            donations = state.donations,
+            donationsLoading = state.donationsLoading,
+            onBack = {},
+            onSignIn = viewModel::signInAdmin,
+            onSignOut = viewModel::signOutAdmin,
+            onSaveGame = viewModel::saveGame,
+            onDeleteGame = viewModel::deleteGame,
+            onSaveCommunityLink = viewModel::saveCommunityLink,
+            onRefreshDonations = viewModel::loadAdminDonations,
+            isStandaloneAdminApp = true,
+            modifier = Modifier.padding(innerPadding),
+        )
     }
 }
 
@@ -223,6 +276,7 @@ fun SwahiliGamesApp(
                             isAdminSignedIn = state.adminSession != null,
                             onRefreshClick = { viewModel.refreshCatalog(initial = false) },
                             onAdminClick = { navController.navigate(ROUTE_ADMIN) },
+                            showAdminButton = false,
                         )
                         HorizontalDivider(color = CardBorder.copy(alpha = 0.55f), thickness = 1.dp)
                     }
@@ -255,6 +309,7 @@ fun SwahiliGamesApp(
                                     links = state.communityLinks,
                                     onOpenAdmin = { navController.navigate(ROUTE_ADMIN) },
                                     onLinkError = viewModel::showMessage,
+                                    showAdminCard = false,
                                 )
                             }
                             composable(ROUTE_ADMIN) {
