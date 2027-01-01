@@ -1,21 +1,19 @@
 # Swahili Games (User & Admin APKs)
 
-App ya kupata link za games (Android, PC, PSP, PS2, PS3, Nintendo Switch, Xbox 360) iliyounganishwa na **Supabase** na michango ya **ZenoPay**.
+## ⬇ Pakua APK Moja kwa Moja
 
-## Pakua APK (User & Admin)
-Kila unapo-push code, GitHub Actions inatengeneza APK mbili tofauti ambazo unaweza kuzi-install zote mbili kwenye simu moja:
+- **[⬇ Pakua SwahiliGames-User.apk (User App)](https://github.com/gamerhabal080-ux/Swahili-gaming-/releases/download/latest-apk/SwahiliGames-User.apk)** — Home, Tafuta Game, Community, ZenoPay Donations.
+- **[⬇ Pakua SwahiliGames-Admin.apk (SG Admin App)](https://github.com/gamerhabal080-ux/Swahili-gaming-/releases/download/latest-apk/SwahiliGames-Admin.apk)** — Supabase Admin login, kuongeza/kuhariri/kufuta games, links za jamii, na michango.
 
-1. **SwahiliGames-User.apk** (`Swahili Games`) — App ya watumiaji (Home, Tafuta Game, Community, ZenoPay Donations).
-2. **SwahiliGames-Admin.apk** (`SG Admin`) — App ya Admin (Supabase Auth login, kuongeza/kuhariri/kufuta games, kubadilisha community links, na kuona michango).
+Ukurasa wa Releases: **[Fungua Releases (gamerhabal080-ux/Swahili-gaming-)](https://github.com/gamerhabal080-ux/Swahili-gaming-/releases/tag/latest-apk)**
 
-**Mahali pa kupakua:** Fungua tab ya **Releases → `Swahili Games — Latest APKs (User & Admin)`** kwenye repo hii, kisha bonyeza jina la APK unayotaka kupakua (`SwahiliGames-User.apk` au `SwahiliGames-Admin.apk`).
-
-*(Pia viungo vya kupakua moja kwa moja vinaonekana kwenye **Actions → Build Swahili Games APKs → Summary**).*
+*(APK zote mbili zina package ID tofauti, kwa hiyo unaweza kuzi-install zote mbili kwenye simu moja).*
 
 ## Kuunganisha Supabase & ZenoPay
 1. Endesha `supabase/schema.sql` kwenye Supabase SQL Editor.
-2. Weka GitHub Secrets kwenye **Settings → Secrets and variables → Actions**:
+2. Tengeneza Admin user kwenye **Authentication → Users** na ongeza email yake kwenye `public.admin_users`.
+3. Weka GitHub Secrets kwenye **Settings → Secrets and variables → Actions**:
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
-   - `ZENOPAY_API_KEY` *(kwa uzalishaji, tumia Edge Function iliyopo `supabase/functions/zenopay-create-order/index.ts`)*
+   - `ZENOPAY_API_KEY` *(kwa uzalishaji, tumia Edge Function `supabase/functions/zenopay-create-order/index.ts`)*
    - `ADMIN_ALLOWED_EMAILS`
