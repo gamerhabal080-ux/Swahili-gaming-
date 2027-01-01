@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -121,28 +125,75 @@ jobs:
           path: SwahiliGames-Admin.apk
           retention-days: 30
 
-      - name: Publish both APKs to GitHub Releases
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: latest-apk
-          name: "Swahili Games — Latest APKs (User & Admin)"
-          body: |
-            Pakua APK zote mbili moja kwa moja hapa chini (unaweza kuziweka zote mbili kwenye simu moja):
-            - **SwahiliGames-User.apk** — App ya watumiaji (Home, Search, Community, ZenoPay Donations)
-            - **SwahiliGames-Admin.apk** — App ya Admin (`SG Admin` — kusimamia games, community links na michango)
-          prerelease: false
-          make_latest: "true"
-          files: |
-            SwahiliGames-User.apk
-            SwahiliGames-Admin.apk
+      - name: Publish both APKs to GitHub Release (latest-apk)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest-apk"
+          TITLE="Swahili Games — Latest APKs (User & Admin)"
+          NOTES=$(cat <<EOF
+          Pakua APK zote mbili moja kwa moja hapa chini (unaweza kuziweka zote mbili kwenye simu moja):
+          - **SwahiliGames-User.apk** — App ya watumiaji (Home, Search, Community, ZenoPay Donations)
+          - **SwahiliGames-Admin.apk** — App ya Admin (\`SG Admin\` — kusimamia games, community links na michango)
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" SwahiliGames-User.apk SwahiliGames-Admin.apk --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" SwahiliGames-User.apk SwahiliGames-Admin.apk \
+              --target "$GITHUB_SHA" \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              --latest
+          fi
+
+      - name: Add direct download links to README.md
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          USER_URL="https://github.com/${REPO}/releases/download/latest-apk/SwahiliGames-User.apk"
+          ADMIN_URL="https://github.com/${REPO}/releases/download/latest-apk/SwahiliGames-Admin.apk"
+          RELEASE_URL="https://github.com/${REPO}/releases/tag/latest-apk"
+
+          cat > README.md <<EOF
+          # Swahili Games (User & Admin APKs)
+
+          ## ⬇ Pakua APK Moja kwa Moja
+
+          - **[⬇ Pakua SwahiliGames-User.apk (User App)](${USER_URL})** — Home, Tafuta Game, Community, ZenoPay Donations.
+          - **[⬇ Pakua SwahiliGames-Admin.apk (SG Admin App)](${ADMIN_URL})** — Supabase Admin login, kuongeza/kuhariri/kufuta games, links za jamii, na michango.
+
+          Ukurasa wa Releases: **[Fungua Releases (${REPO})](${RELEASE_URL})**
+
+          *(APK zote mbili zina package ID tofauti, kwa hiyo unaweza kuzi-install zote mbili kwenye simu moja).*
+
+          ## Kuunganisha Supabase & ZenoPay
+          1. Endesha \`supabase/schema.sql\` kwenye Supabase SQL Editor.
+          2. Tengeneza Admin user kwenye **Authentication → Users** na ongeza email yake kwenye \`public.admin_users\`.
+          3. Weka GitHub Secrets kwenye **Settings → Secrets and variables → Actions**:
+             - \`SUPABASE_URL\`
+             - \`SUPABASE_ANON_KEY\`
+             - \`ZENOPAY_API_KEY\` *(kwa uzalishaji, tumia Edge Function \`supabase/functions/zenopay-create-order/index.ts\`)*
+             - \`ADMIN_ALLOWED_EMAILS\`
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update README with direct APK download links [skip ci]"
+            git push origin "HEAD:${BRANCH}" || echo "WARNING: Could not push README.md update (check branch protection)."
+          fi
 
       - name: Add direct download links to build summary
         run: |
           {
-            echo "## Pakua APK zako hapa (Direct Download)"
+            echo "## ⬇ Pakua APK zako hapa (Direct Download)"
             echo ""
-            echo "- [Pakua **SwahiliGames-User.apk** (User App)](https://github.com/${{ github.repository }}/releases/download/latest-apk/SwahiliGames-User.apk)"
-            echo "- [Pakua **SwahiliGames-Admin.apk** (Admin App)](https://github.com/${{ github.repository }}/releases/download/latest-apk/SwahiliGames-Admin.apk)"
+            echo "- [⬇ Pakua **SwahiliGames-User.apk** (User App)](https://github.com/${{ github.repository }}/releases/download/latest-apk/SwahiliGames-User.apk)"
+            echo "- [⬇ Pakua **SwahiliGames-Admin.apk** (SG Admin App)](https://github.com/${{ github.repository }}/releases/download/latest-apk/SwahiliGames-Admin.apk)"
             echo ""
-            echo "Au fungua ukurasa wote wa Releases: [Latest APKs Release](https://github.com/${{ github.repository }}/releases/tag/latest-apk)"
+            echo "Au fungua ukurasa wa Releases: [Latest APKs Release](https://github.com/${{ github.repository }}/releases/tag/latest-apk)"
           } >> "$GITHUB_STEP_SUMMARY"
