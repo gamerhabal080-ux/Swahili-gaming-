@@ -16,10 +16,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -54,7 +54,7 @@ jobs:
           fi
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Prepare debug signing keystore
         run: |
@@ -108,21 +108,21 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk SwahiliGames-Admin.apk
 
       - name: Upload User APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SwahiliGames-User-apk
           path: SwahiliGames-User.apk
           retention-days: 30
 
       - name: Upload Admin APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SwahiliGames-Admin-apk
           path: SwahiliGames-Admin.apk
           retention-days: 30
 
       - name: Publish both APKs to GitHub Releases
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest-apk
           name: "Swahili Games — Latest APKs (User & Admin)"

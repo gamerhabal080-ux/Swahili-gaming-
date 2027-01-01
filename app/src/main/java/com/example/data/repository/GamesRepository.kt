@@ -34,7 +34,7 @@ class GamesRepository(
             )
         }
         return try {
-            val bearer = "Bearer ${AppConfig.supabaseAnonKey}"
+            val bearer = AppConfig.publicBearerHeader()
             val response = api.getGames(AppConfig.supabaseAnonKey, bearer)
             if (response.isSuccessful) {
                 val remote = response.body().orEmpty()
@@ -69,7 +69,7 @@ class GamesRepository(
             )
         }
         return try {
-            val bearer = "Bearer ${AppConfig.supabaseAnonKey}"
+            val bearer = AppConfig.publicBearerHeader()
             val response = api.getCommunityLinks(AppConfig.supabaseAnonKey, bearer)
             if (response.isSuccessful) {
                 val remote = response.body().orEmpty()
@@ -100,7 +100,7 @@ class GamesRepository(
     suspend fun incrementViews(gameId: String) {
         val api = NetworkModule.supabaseApi() ?: return
         try {
-            val bearer = "Bearer ${AppConfig.supabaseAnonKey}"
+            val bearer = AppConfig.publicBearerHeader()
             api.incrementGameViews(
                 apiKey = AppConfig.supabaseAnonKey,
                 bearer = bearer,

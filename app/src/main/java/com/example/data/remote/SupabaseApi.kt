@@ -70,7 +70,7 @@ interface SupabaseApi {
     @GET("rest/v1/games")
     suspend fun getGames(
         @Header("apikey") apiKey: String,
-        @Header("Authorization") bearer: String,
+        @Header("Authorization") bearer: String?,
         @Query("select") select: String = "*",
         @Query("order") order: String = "views.desc,created_at.desc",
     ): Response<List<GameItem>>
@@ -102,14 +102,14 @@ interface SupabaseApi {
     @POST("rest/v1/rpc/increment_game_views")
     suspend fun incrementGameViews(
         @Header("apikey") apiKey: String,
-        @Header("Authorization") bearer: String,
+        @Header("Authorization") bearer: String?,
         @Body body: IncrementViewsRequest,
     ): Response<Unit>
 
     @GET("rest/v1/community_links")
     suspend fun getCommunityLinks(
         @Header("apikey") apiKey: String,
-        @Header("Authorization") bearer: String,
+        @Header("Authorization") bearer: String?,
         @Query("select") select: String = "*",
         @Query("order") order: String = "sort_order.asc",
     ): Response<List<CommunityLink>>
@@ -126,7 +126,7 @@ interface SupabaseApi {
     @POST("rest/v1/donations")
     suspend fun logDonation(
         @Header("apikey") apiKey: String,
-        @Header("Authorization") bearer: String,
+        @Header("Authorization") bearer: String?,
         @Header("Prefer") prefer: String = "return=minimal",
         @Body payload: DonationInsertPayload,
     ): Response<Unit>
@@ -134,7 +134,7 @@ interface SupabaseApi {
     @PATCH("rest/v1/donations")
     suspend fun updateDonationStatus(
         @Header("apikey") apiKey: String,
-        @Header("Authorization") bearer: String,
+        @Header("Authorization") bearer: String?,
         @Query("order_id") orderIdFilter: String,
         @Body patch: DonationStatusPatch,
     ): Response<Unit>

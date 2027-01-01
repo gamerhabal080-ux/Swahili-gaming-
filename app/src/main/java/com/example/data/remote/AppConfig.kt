@@ -13,7 +13,10 @@ object AppConfig {
     }
 
     val supabaseUrl: String
-        get() = BuildConfig.SUPABASE_URL.cleanSecret().trimEnd('/')
+        get() = BuildConfig.SUPABASE_URL.cleanSecret()
+            .trimEnd('/')
+            .removeSuffix("/rest/v1")
+            .trimEnd('/')
 
     val supabaseAnonKey: String
         get() = BuildConfig.SUPABASE_ANON_KEY.cleanSecret()
@@ -33,6 +36,12 @@ object AppConfig {
 
     val isZenoPayConfigured: Boolean
         get() = zenoPayApiKey.isNotEmpty()
+
+    fun publicBearerHeader(): String? {
+        val key = supabaseAnonKey
+        if (key.isEmpty() || key.startsWith("sb_publishable_")) return null
+        return "Bearer $key"
+    }
 
     fun supabaseBaseUrlWithSlash(): String = "$supabaseUrl/"
 

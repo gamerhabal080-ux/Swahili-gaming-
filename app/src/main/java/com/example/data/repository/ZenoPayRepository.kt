@@ -139,7 +139,7 @@ class ZenoPayRepository {
         try {
             api.logDonation(
                 apiKey = AppConfig.supabaseAnonKey,
-                bearer = "Bearer ${AppConfig.supabaseAnonKey}",
+                bearer = AppConfig.publicBearerHeader(),
                 payload = DonationInsertPayload(
                     orderId = orderId,
                     donorName = name,
@@ -159,7 +159,7 @@ class ZenoPayRepository {
         try {
             api.updateDonationStatus(
                 apiKey = AppConfig.supabaseAnonKey,
-                bearer = "Bearer ${AppConfig.supabaseAnonKey}",
+                bearer = AppConfig.publicBearerHeader(),
                 orderIdFilter = "eq.$orderId",
                 patch = DonationStatusPatch(status = status),
             )
